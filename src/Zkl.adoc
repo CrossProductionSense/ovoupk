@@ -1,0 +1,125 @@
+= KLE: The RISC-V Cryptographic Lockers Extension (Zkl)
+Roberto Avanzi; Ruud Derwig; Luis Fiolhais; Radim Krčmář
+include::../docs-resources/global-config.adoc[]
+// Version, date and lifecycle phase are passed in by the Makefile from
+// scripts/release-info.sh (the git tag is the source of truth). These defaults
+// only apply to a manual asciidoctor invocation.
+ifndef::revnumber[:revnumber: v0.0]
+ifndef::revdate[:revdate: 10/2026]
+ifndef::phase[:phase: draft-and-development]
+ifndef::phase_display[:phase_display: {phase}]
+ifndef::phase_notice[:phase_notice: Assume everything is subject to change. At this stage, ideas, structures, and content are still evolving. Feedback and iteration are encouraged as nothing is final, and adjustments may be frequent.]
+ifndef::revremark[:revremark: This document is under development. Expect potential changes. Visit https://riscv.org/spec-state for further details.]
+ifndef::milestone_id[:milestone_id: {phase}]
+ifndef::spec_short[:spec_short: Zkl]
+:docgroup: RISC-V Task Group
+:description: RISC-V Cryptographic Lockers Extension (Zkl)
+:revinfo:
+:preface-title: Preamble
+:colophon:
+:appendix-caption: Appendix
+// https://docs.asciidoctor.org/asciidoc/latest/macros/images-directory/
+:imagesdir: ../modules/ROOT/images
+:title-logo-image: image:../../../docs-resources/images/risc-v_logo.png["RISC-V International Logo",pdfwidth=3.25in,align=center]
+// Settings:
+:experimental:
+:reproducible:
+//:WaveDromEditorApp: app/wavedrom-editor.app
+:imagesoutdir: images
+//:srcdir: src
+:bibtex-file: ./modules/ROOT/resources/Zkl.bib
+:bibtex-order: alphabetical
+:bibtex-style: apa
+:icons: font
+:lang: en
+:example-caption: Procedure
+:example-refsig: Procedure
+:listing-caption: Listing
+:sectnums:
+:sectnumlevels: 5
+:sectlinks:
+:sectanchors:
+:toc: macro
+:toclevels: 5
+:toc-title: Table of Contents
+:source-highlighter: rouge
+:rouge-linenums-mode: table
+:table-caption: Table
+:figure-caption: Figure
+:xrefstyle: short
+:chapter-refsig: Chapter
+:section-refsig: Section
+:appendix-refsig: Appendix
+:data-uri:
+:hide-uri-scheme:
+:kroki-default-format: png
+:stem: latexmath
+:acdc-index:
+
+include::../modules/ROOT/partials/Zkl-symbols.adoc[]
+
+//:remark_caption: Remark
+
+// "Document State" is the first preface (page 2 of the PDF), with the table of
+// contents placed after it. It replaces the former in-body WARNING admonition.
+// See ARC_SUBMISSION.md in riscv/docs-spec-template.
+[preface]
+== Document State
+*Note:* {phase_notice}
+
+toc::[]
+
+// [preface]
+// == List of figures
+// list-of::image[hide_empty_section=true, enhanced_rendering=true]
+
+[preface]
+== List of tables
+list-of::table[hide_empty_section=true, enhanced_rendering=true]
+
+[preface]
+== List of listings
+list-of::listing[hide_empty_section=true, enhanced_rendering=true]
+
+[preface]
+== Copyright and license information
+This specification is licensed under the Creative Commons
+Attribution 4.0 International License (CC-BY 4.0). The full
+license text is available at
+https://creativecommons.org/licenses/by/4.0/.
+
+Copyright 2025-2026 by RISC-V International.
+
+// Chapter sources live under modules/ROOT/pages/ so they double as
+// standalone Antora pages, each with a level-0 title. leveloffset=+1
+// demotes those titles by one level here, reproducing the PDF section
+// structure. Block attributes and page breaks that must not sit above a
+// page title are placed before the include instead.
+[preface]
+include::../modules/ROOT/pages/Zkl-contributors.adoc[leveloffset=+1]
+
+[preface]
+include::../modules/ROOT/pages/Zkl-acronyms.adoc[leveloffset=+1]
+
+<<<
+include::../modules/ROOT/pages/Zkl-introduction.adoc[leveloffset=+1]
+
+<<<
+include::../modules/ROOT/pages/Zkl-books.adoc[leveloffset=+1]
+
+include::../modules/ROOT/pages/Zkl-notation.adoc[leveloffset=+1]
+
+include::../modules/ROOT/pages/Zkl-ISA-unpriv.adoc[leveloffset=+1]
+
+include::../modules/ROOT/pages/Zkl-ISA-machines.adoc[leveloffset=+1]
+
+include::../modules/ROOT/pages/Zkl-ISA-priv.adoc[leveloffset=+1]
+
+include::../modules/ROOT/pages/Zkl-software.adoc[leveloffset=+1]
+
+// The index must precede the bibliography
+
+[index,#index]
+== Index
+
+include::../modules/ROOT/pages/bibliography.adoc[leveloffset=+1]

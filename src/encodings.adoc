@@ -1,0 +1,320 @@
+= RISC-V Atomic Cryptography Instructions (Zkl)
+Roberto Avanzi; Ruud Derwig; Luis Fiolhais; Radim Krčmář
+include::../docs-resources/global-config.adoc[]
+:docgroup: RISC-V Task Group
+:description: RISC-V Atomic Cryptography Extension (Zkl)
+:revdate: 8/2026
+:revnumber: 0.6.10
+:revremark: This document is under development. Expect potential changes. Visit http://riscv.org/spec-state for further details.
+:revinfo:
+:preface-title: Preamble
+:colophon:
+:appendix-caption: Appendix
+// https://docs.asciidoctor.org/asciidoc/latest/macros/images-directory/
+:imagesdir: .
+:title-logo-image: image:../docs-resources/images/risc-v_logo.png["RISC-V International Logo",pdfwidth=3.25in,align=center]
+// Settings:
+:experimental:
+:reproducible:
+//:WaveDromEditorApp: app/wavedrom-editor.app
+:imagesoutdir: images
+//:srcdir: src
+:bibtex-file: modules/ROOT/resources/Zkl.bib
+:bibtex-order: alphabetical
+:bibtex-style: apa
+:icons: font
+:lang: en
+:example-caption: Procedure
+:example-refsig: Procedure
+:listing-caption: Listing
+:sectnums:
+:sectnumlevels: 5
+:sectlinks:
+:sectanchors:
+:section-refsig: Section
+:source-highlighter: rouge
+:rouge-linenums-mode: table
+:table-caption: Table
+:figure-caption: Figure
+:xrefstyle: short
+:chapter-refsig: Chapter
+:section-refsig: Section
+:appendix-refsig: Appendix
+:data-uri:
+:hide-uri-scheme:
+:kroki-default-format: png
+:stem: latexmath
+:csrname: envcfg
+:footnote:
+
+//
+//:remark_count: {counter:remark}
+//:remark_caption: Remark
+
+// [preface]
+// == List of figures
+// list-of::image[hide_empty_section=true, enhanced_rendering=true]
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instructions]]
+== Minimal Instructions
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-exec]]
+=== kl.exec/kl.mv
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'rd', attr: ['Vd','—','Vd','—'] },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: "'rs1' (n)", attr: ['Kn'] },
+    { bits:  5, name: 'rs2', attr: ['Vs2','Vs2','—','—'] },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'r' },
+    { bits:  1, name: 0x0 },
+    { bits:  2, name: 'Form', attr: ['0    0','0    1','1    0','1    1'] },
+    { bits:  2, name: 0x0, attr: ['funct2'] },
+]}
+....
+
+`kl.mv  uses `Form` = `0b01`/`0b10` with `rd`/`rs2` = `0b00001` or `0b00010`.
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-setst]]
+=== kl.setst/kl.mgmt (new)
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Kd' },
+    { bits:  3, name: 0x5, attr: ['kl.setst'] },
+    { bits:  5, name: 'rs1' },
+    { bits:  1, name: 'r' },
+    { bits:  2, name: 'F' },
+    { bits:  2, name: 0x0 },
+    { bits:  7, name: 'immed7' },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-size]]
+=== kl.size/kl.avail
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Xd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 'Ks/Xs/Vs' },
+    { bits:  5, name: 0x0 },
+    { bits:  1, name: 'q' },
+    { bits:  1, name: 'r' },
+    { bits:  1, name: 0x1 },
+    { bits:  2, name: 'F' },
+    { bits:  2, name: 0x0, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-getmd]]
+=== kl.getmd*
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Xd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 'rs1', attr: ['Ks'] },
+    { bits:  5, name: 0x00  },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'r' },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'h' },
+    { bits:  1, name: 'v' },
+    { bits:  2, name: 0x3, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-getinfo]]
+=== kl.getinfo
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Xd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 0x00 },
+    { bits:  5, name: 'rs2', attr: ['Ks'] },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'r', attr: ['KLNL'] },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 0x1, attr: ['h'] },
+    { bits:  1, name: 0x1, attr: ['v'] },
+    { bits:  2, name: 0x3, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-restrict]]
+=== kl.rstr*
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Kd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 'Xs1' },
+    { bits:  5, name: 0x0 },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'r' },
+    { bits:  1, name: 0x0 },
+    { bits:  1, name: 'h' },
+    { bits:  1, name: 'v' },
+    { bits:  2, name: 0x1, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-clone]]
+=== kl.clone
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Kd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 'Ks' },
+    { bits:  5, name: 0x0 },
+    { bits:  2, name: 'R' },
+    { bits:  3, name: 0x0 },
+    { bits:  2, name: 0x2, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-derive]]
+=== kl.derive
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x0F, attr: ['MISC-MEM'] },
+    { bits:  5, name: 'Kd' },
+    { bits:  3, name: 0x4, attr: ['kl.exec'] },
+    { bits:  5, name: 'Ks1' },
+    { bits:  5, name: 'Xs2' },
+    { bits:  2, name: 'R' },
+    { bits:  1, name: 0x1 },
+    { bits:  2, name: 0x0 },
+    { bits:  2, name: 0x2, attr: ['funct2'] },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-mode-instructions]]
+== Other Instructions
+
+[[KLE-instruction-load]]
+=== kl.load
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x07, attr: ['LOAD-FP'] },
+    { bits:  5, name: 'context', attr: ['Kd'] },
+    { bits:  3, name: 'kl.load', attr: [0x5,0x6] },
+    { bits:  5, name: 'Xs1' },
+    { bits: 12, name: 'immed12' },
+]}
+....
+
+[[KLE-instruction-store]]
+=== kl.store
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x27, attr: ['STORE-FP'] },
+    { bits:  5, name: 'immed[4:0]' },
+    { bits:  3, name: 'kl.store', attr: [0x5,0x6] },
+    { bits:  5, name: 'Xs1' },
+    { bits:  5, name: 'context', attr: ['Ks2'] },
+    { bits:  7, name: 'immed[11:5]' },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-input]]
+=== kl.input
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x07, attr: ['LOAD-FP'] },
+    { bits:  5, name: 'Xs' },
+    { bits:  3, name: 0x7, attr: ['kl.input'] },
+    { bits:  5, name: 'Xd' },
+    { bits: 12, name: 'immed12' },
+]}
+....
+
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-instruction-store]]
+=== kl.output
+
+[wavedrom, , svg]
+....
+{reg:[
+    { bits:  7, name: 0x27, attr: ['STORE-FP'] },
+    { bits:  5, name: 'immed[4:0]' },
+    { bits:  3, name: 0x7, attr: ['kl.output'] },
+    { bits:  5, name: 'Xs' },
+    { bits:  5, name: 'Xl' },
+    { bits:  7, name: 'immed[11:5]' },
+]}
+....
+
+// ////////////////////////////////////////////////////////////////////
+
+[[KLE-options]]
+== Options
+
+MISC-MEM, with Opcode Value: `0001111`, with two currently reserved `funct3` values: `100` and `101`.
+This can cover the base instructions.
+Instruction Format: Typically I-type, but not strictly (?).
+
+OP (Integer Register-Register Operations), with Opcode Value: `0110011`.
+Every single funct3 slot from 000 to 111 is structurally assigned to a base instruction (like ADD, SLL, XOR, etc.). However, R-type instructions rely on the `funct7` field to differentiate operations. Standard RISC-V extensions only occupy a tiny fraction of `funct7` space (e.g., `0000000` for base, `0100000` for SUB/SRA, and `0000001` for the M-extension multiplication/division). This leaves dozens of funct7 patterns wide open across all 8 funct3 paths for your hardware. Would this work by moving a lot of the info currently in `funct7` to the zeros in `rs2`?
+
+AMO (Atomic Memory Operations), with Opcode Value: `0101111`.
+Free `funct3` Count: 6 free values.
+(`010` is reserved for 32-bit atomics, and `011` is reserved for 64-bit atomics.)
+RISC-V leaves these entirely unmapped for alternative data-width atomic configurations.
+Can two be sacrificed?
+
+For the KLE memory instructions, we could share the STORE-FP (Floating-Point Stores, opcode `0100111`) and LOAD-FP (Floating-Point Loads, opcode `0000111`)
+which have respectively 5 and 4 free `funct3` values. We would probably need 3 from the STORE-FP (for kl.store, kl.input and kl.output) and 1 from the LOAD-FP (for kl.load).
+
+// //////////////////////////////////////////////////////////////////

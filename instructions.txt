@@ -1,0 +1,120 @@
+Instructions for mac
+
+https://docs.asciidoctor.org/asciidoctor/latest/install/macos/
+
+Install ruby
+for instance, using
+    brew install ruby
+
+Make sure following packages are installed:
+
+    fonts-lyx
+    ditaa
+    pandoc
+    graphviz
+    ghostscript
+    pdf2svg
+    pkg-config
+    python3
+    python3-pip
+    nodejs
+    texlive-latex-base
+    texlive-fonts-recommended
+    texlive-fonts-extra
+    texlive-latex-extra
+    texlive-science
+    texlive-luatex
+
+install following gems and dependencies
+
+gem install json -v  '~> 2.21'
+
+gem install asciidoctor
+gem install asciidoctor-pdf
+gem install asciidoctor-sail
+gem install asciidoctor-bibtex
+gem install asciidoctor-diagram
+gem install asciidoctor-lists
+gem install asciidoctor-pdf-mathjax
+gem install asciidoctor-mathjax3
+gem install asciidoctor-mathml
+gem install asciidoctor-mermaid
+gem install asciidoctor-epub3
+gem install asciidoctor-diagram-ditaamini
+gem install asciidoctor-diagram-plantuml
+gem install citeproc-ruby
+gem install coderay
+gem install csl-styles
+gem install pygments.rb
+gem install rghost
+gem install rouge
+gem install write_xlsx
+
+// gem install mathematical -v 1.6.18
+// gem install mathematical
+
+If necessary, build mathematical from sources,
+make sure to use --recurse-submodules otherwise some dependencies may not be included and compilation will fail
+
+gh repo clone gjtorikian/mathematical -- --recurse-submodules
+
+cd /Users/mocenigo/Code/Asciidoctor/mathematical
+gem build mathematical.gemspec
+gem install mathematical-1.7.1.gem
+
+cd /Users/mocenigo/Code/Asciidoctor/asciidoctor-mathematical
+gem build asciidoctor-mathematical.gemspec
+gem install asciidoctor-mathematical-0.3.6.gem
+
+gem install 'asciidoctor-kroki:<0.10.1'
+
+Other packages may be needed:
+    bison
+    cmake
+    curl
+    flex
+    git
+    default-jre-headless (not on macos)
+    libcairo2 (macos: cairo)
+    libgdk-pixbuf-2.0-0 (not on macos)
+    libpango-1.0-0 (macos: pango)
+    libpangocairo-1.0-0 (not on macos)
+    libpangoft2-1.0-0
+    libxml2 (in some cases libxml2-16)
+    libglib2.0-0 (macos: glib)
+    libgif7 (not on macos)
+    libwebp7 (webp)
+    libzstd1 (macos: zstd)
+    libjpeg-turbo8 (not on macos)
+    librsvg2-2 (not on macos)
+    libxft2 (not on macos)
+
+Roberto
+
+Modify
+asciidoctor-diagram/tikz/converter.rb
+as follows
+
+
+--- converter.rb        2026-05-26 17:47:46
++++ converter-modified.rb       2026-05-26 17:48:08
+@@ -15,12 +15,17 @@
+
+       def collect_options(source)
+         {
+-            :preamble => source.opt('preamble') || source.attr('preamble') == 'true'
++            :preamble => source.opt('preamble') || source.attr('preamble') == 'true',
++            :command => source.attr('command'),
+         }
+       end
+
+       def convert(source, format, options)
+-        latexpath = source.find_command('pdflatex')
++        if options[:command]
++          latexpath = source.find_command(options[:command])
++        else
++          latexpath = source.find_command('pdflatex')
++        end
+
+         if format == :svg
+           svgpath = source.find_command('pdf2svg')

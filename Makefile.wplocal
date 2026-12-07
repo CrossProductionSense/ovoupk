@@ -1,0 +1,21 @@
+# Build the KLE whitepaper with a natively installed asciidoctor.
+#
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
+DOCS      := kle-whitepaper.adoc
+VERSION   ?= v0.2.0
+# Not an ARC deliverable: fixed version, plain build/<basename>.pdf name.
+ARC_NAMING := no
+PDF_THEME := src/wp.yml
+REQUIRES  := --require=asciidoctor-lists \
+             --require=asciidoctor-bibtex
+
+SKIP_DOCKER := true
+
+# The HTML is built on demand with `make -f Makefile.wplocal build-html`.
+BUILD_DOCS = $(DOCS_PDF)
+
+RUBYOPT ?= --zjit
+export RUBYOPT
+
+include Makefile.common

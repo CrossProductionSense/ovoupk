@@ -1,0 +1,19 @@
+= Contributors
+ifdef::env-site[]
+// On the site each page stands alone; the PDF gets these from src/Zkl.adoc.
+include::partial$Zkl-symbols.adoc[]
+endif::[]
+
+This RISC-V specification has been contributed to directly or indirectly by:
+
+[%hardbreaks]
+* Roberto Avanzi <ravanzi@qti.qualcomm.com>
+* Nicolas Brunie <nicolas.brunie@sifive.com>
+* Ruud Derwig <ruud.derwig@globalfoundries.com>
+* Luis Fiolhais <luis.fiolhais@ext.semidynamics.com>
+* Nick Kossifidis <mick@ics.forth.gr>
+* Radim Krčmář <rkrcmar@qti.qualcomm.com>
+* G. Richard Newell <richard.newell@microchip.com>
+* Jan Thoma <jan.thoma@codasip.com>
+* Tolga Yalcin <tolga.yalcin@qti.qualcomm.com>
+* Yan Yan <yan.yan@codasip.com>

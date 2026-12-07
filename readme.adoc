@@ -1,0 +1,141 @@
+= Cryptographic Lockers Extension (KLE)
+
+The Cryptographic Lockers Extension (KLE) (formerly know as the Atomic Cryptography Extension, ACE) are being developed by the RISC-V High Assurance Cryptography (HAC) Task Group. It can be read online at https://riscv.github.io/riscv-high-assurance-cryptography/
+
+KLE is an Instruction Set Architecture (ISA) extension that provides atomic (i.e., fullx-round) cryptographic operations using *Cryptographic Contexts* (CCs).
+A Cryptographic Context is an indivisible data structure consisting of metadata and a content section that holds secrets such as keys.
+The metadata binds secrets to specific cryptographic algorithms and defines usage and access policies, preventing use with other algorithms and, optionally, by unauthorized processes, security states, or other entities.
+
+CCs take one of two forms:
+
+. In protected architectural containers called *Cryptographic Lockers*, which conceal the secrets once these are written in the lockers together with their metadata. The architecture provides no mechanism to export the secrets in a locker as plaintext.
+. As *Sealed Cryptographic Contexts* (SCCs) in untrusted memory, encrypted using a mode of operation of Authenticated Encryption with Associated Data (AEAD).
+  An SCC can be reimported into a locker.
+
+KLE instructions can use keys only while they reside in a locker.
+When a CC is stored in memory as a SCC, the binding between the key and its metadata relies on the cryptographic strength of the AEAD encryption.
+
+SCCs may be produced by trusted software or hardware and supplied to applications.
+Any piece of software can create its own Cryptographic Contexts by writing a key and metadata into a Cryptographic Locker.
+The original key can then be erased from system memory to reduce exposure while KLE continues to operate using the key secured within the register.
+
+The metadata may specify anything from a basic cipher (e.g., AES-128 or AES-256) to a mode of operation such as SM4-GCM-SIV. A key advantage of KLE is that a small set of algorithm-agnostic instructions can support many cryptographic algorithms, since the metadata selects the algorithm to execute. As a result, the same compiled binary can target any 128-bit cipher in a given mode (e.g., AES-GCM-SIV, SM4-GCM-SIV, Калина-GCM-SIV, or Кузнечик-GCM-SIV); only the CC changes, not the instruction sequence.
+
+The current KLE interface supports only symmetric cryptographic primitives; however, the ISA easily supports asymmetric cryptography, if public key operations are specified as algorithms which can be selected by the metadata.
+
+== License
+
+This work is licensed under a Creative Commons Attribution 4.0 International License (CC-BY-4.0). For details, see the link:LICENSE[LICENSE] file.
+
+== Contributors
+
+The list of contributors to this specification is maintained in the link:modules/ROOT/pages/Zkl-contributors.adoc[contributors] file.
+
+For guidelines on how to contribute, refer to the link:CONTRIBUTING.md[CONTRIBUTING] file.
+
+== Building the Document
+
+=== Directory Structure
+
+The following directories are used to organize the contents of this repo:
+
+* `dependencies/`: software dependencies needed to build the specification
+* `docs-resources/`: resources for all specifications sourced from link:.gitmodules[git submodule]
+* `modules/ROOT/pages/`: the chapters of the specification, one page each; they are the source for both the PDF and the HTML site
+* `src/`: the PDF top-level document `Zkl.adoc`, which includes the pages, plus the whitepaper, `encodings.adoc`, PDF themes and the known-answer tests
+* `scripts/`: release tooling; `release-info.sh` derives the version and lifecycle phase from git tags
+* `build/`: default directory where the build artifacts are generated
+
+=== Prerequisites
+
+To build the document, you'll need the following tools installed on your system:
+
+* Make
+* asciiDoctor-pdf, asciidoctor-bibtex, asciidoctor-diagram, asciidoctor-kroki, and asciidoctor-mathematical
+* Docker
+
+=== Cloning the Repository
+
+```shell
+git clone --recurse-submodules https://github.com/riscv/riscv-high-assurance-cryptography.git
+```
+
+=== Building the Documentation
+
+To start the build process, run:
+
+```shell
+cd ./riscv-high-assurance-cryptography && make build
+```
+
+The link:Makefile[] script will check the availability of Docker on your system:
+
+* If Docker is available, the documentation will be built inside a Docker container using the image ghcr.io/riscv/riscv-docs-base-container-image:latest. This ensures a consistent build environment across different systems.
+* If Docker is not available, the documentation will be built directly on your system using the installed tools.
+
+The documentation is generated from the AsciiDoctor pages in `modules/ROOT/pages/`. The top-level source file, `src/Zkl.adoc`, is set by the `DOCS` variable in the Makefile.
+
+The build writes a PDF and an HTML document to `build/`. The PDF is named according to the ARC submission convention, `Zkl-v<version>-<YYYYMMDD>.pdf`.
+
+=== Versioning
+
+The version and lifecycle phase are derived from the git tag by `scripts/release-info.sh`; they are not set in the source.
+Versions are two-digit decimals (`v0.6`, `v0.61`, ..., `v1.0`), and the version determines the phase shown on the title page and in the Document State preface.
+A build of an untagged commit is versioned `<latest-tag>-<commit>` and is a development build, not a submission artifact.
+To build a specific version, run `make VERSION=vX.YY`.
+
+Releases are cut with the *Version Bot* workflow (`.github/workflows/version-bot.yml`), which tags the version and publishes the PDF as a GitHub Release.
+
+The whitepaper (`make -f Makefile.wp`) is not an ARC deliverable and keeps its own fixed version and plain `build/kle-whitepaper.pdf` name.
+
+=== Links between chapters
+
+Each chapter in `modules/ROOT/pages/` is also a separate page on the website, so a link to an anchor in _another_ chapter names that chapter's file:
+
+[source,asciidoc]
+----
+<<Zkl-notation.adoc#KLE-Notation>>
+----
+
+Links within the same chapter stay `<<KLE-Notation>>`.
+The PDF renders both forms the same way ("Section 1").
+The `cross-page-refs` pre-commit check, also run in CI, reports a `<<id>>` that points to another chapter; `scripts/check-cross-page-refs.py --fix` rewrites such links for you.
+
+=== Previewing the website
+
+The chapters are also published as HTML on the RISC-V documentation site.
+To preview that locally (needs Node.js and Docker):
+
+[source,shell]
+----
+npm ci
+docker compose up -d kroki
+npm run preview
+docker compose down
+----
+
+Open `build/site/index.html`.
+Every pull request also builds the preview; the *Validate Antora content source* check links to it as a downloadable artifact.
+
+=== Cleaning up
+
+To clean up the generated files, run:
+
+```shell
+make clean
+```
+
+
+== Enabling pre-commit checks locally
+The repository has some basic commit checks set up with https://pre-commit.com/[pre-commit] that will be enforced by the GitHub CI.
+To ensure these checks are also run in the local repository while making changes the following command can be run:
+[source,shell]
+----
+pip3 install pre-commit && pre-commit install
+----
+
+When enabling additional checks https://pre-commit.com/#plugins[by editing .pre-commit-config.yaml], it is recommended to run to newly added check on all files in the repository. This can be done with the following command:
+[source,shell]
+----
+pre-commit run --all-files
+----

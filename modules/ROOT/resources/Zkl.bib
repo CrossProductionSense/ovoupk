@@ -1,0 +1,889 @@
+% Standard BibTeX month macros. bibtex-ruby (asciidoctor-bibtex, used for the
+% PDF) predefines these; the JavaScript parser behind the RISC-V site's
+% bibliography does not, and an unresolved macro aborts the whole site build.
+@string{jan = "January"}
+@string{feb = "February"}
+@string{mar = "March"}
+@string{apr = "April"}
+@string{may = "May"}
+@string{jun = "June"}
+@string{jul = "July"}
+@string{aug = "August"}
+@string{sep = "September"}
+@string{oct = "October"}
+@string{nov = "November"}
+@string{dec = "December"}
+
+@misc{RISCV-ISA-Unpriv,
+    Author = {{RISC-V International}},
+    Title  = {The RISC-V Instruction Set Manual, Volume I: Unprivileged Architecture, Version 20250508},
+    Year   = {2025},
+    Month  = {May},
+    Url    = {https://riscv.org/specifications/ratified/},
+}
+
+@misc{RISCV-ISA-Priv,
+    Author = {Andrew Waterman and Yunsup Lee and David~A. Patterson and Krste Asanović},
+    Title  = {The RISC-V Instruction Set Manual, Volume II: Privileged Architecture, Version 20250508},
+    Year   = {2025},
+    Month  = {May},
+    Url    = {https://riscv.org/specifications/ratified/},
+}
+
+@article{DBLP-journals-iacr-GueronLL17,
+    author    = {Shay Gueron and Adam Langley and Yehuda Lindell},
+    title     = {{AES-GCM-SIV:} Specification and Analysis},
+    journal   = {{IACR} {C}ryptology e{P}rint {A}rchive},
+    volume    = {2017},
+    number    = {168},
+    year      = {2017},
+    url       = {https://eprint.iacr.org/2017/168}
+}
+
+@misc{RFC7253,
+    author = {Ted Krovetz and Phillip Rogaway},
+    url    = {https://www.rfc-editor.org/info/rfc7253},
+    Title  = {{The OCB Authenticated-Encryption Algorithm}},
+    month  = may,
+    Year   = {2014}
+}
+
+@misc{RFC7693,
+    Author  = {Markku-Juhani O. Saarinen and Jean-Philippe Aumasson},
+    Title   = {{The BLAKE2 Cryptographic Hash and Message Authentication Code (MAC)}},
+    howpublished = {RFC 7693},
+    url     = {https://www.rfc-editor.org/rfc/rfc7693},
+    Year    = {2015}}
+
+@misc{RFC8032,
+    Author  = {Simon Josefsson and Ilari Liusvaara},
+    Title   = {{Edwards-Curve Digital Signature Algorithm (EdDSA)}},
+    howpublished = {RFC 8032},
+    url     = {https://www.rfc-editor.org/rfc/rfc8032},
+    Year    = {2017}}
+
+@misc{RFC7748,
+    author = {Adam Langley and Mike Hamburg and Sean Turner},
+    url    = {https://www.rfc-editor.org/info/rfc7748},
+    Title  = {{Elliptic Curves for Security}},
+    month  = jan,
+    Year   = {2016}
+}
+
+@misc{RFC5639,
+   author = {Manfred Lochter and Johannes Merkle},
+   title  = {{Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation}},
+   url    = {https://datatracker.ietf.org/doc/html/rfc5639},
+   month  = mar,
+   year   = {2010}
+}
+
+@misc{RFC8734,
+    author = {Leonie Bruckert and Johannes Merkle and Manfred Lochter},
+    title  = {{Elliptic Curve Cryptography (ECC) Brainpool Curves for Transport Layer Security (TLS) Version 1.3}},
+    url    = {https://datatracker.ietf.org/doc/html/rfc8734},
+    month  = feb,
+    year   = {2020}
+}
+
+@misc{RFC8452,
+    author = {Shay Gueron and Adam Langley and Yehuda Lindell},
+    url    = {https://www.rfc-editor.org/info/rfc8452},
+    Title  = {{AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption}},
+    month  = apr,
+    year   = {2019}
+}
+
+@misc{ISOIEC-14888-3-2018,
+    author = {ISO},
+    title  = {{ISO/IEC 14888-3:2018: Information technology – Security techniques –
+    Digital signatures with appendix – Part 3: Discrete logarithm based mechanisms}},
+    Year   = {2018}
+}
+
+@misc{ISOIEC-17825-2024,
+    author = {ISO},
+    title  = {{ISO/IEC 17825:2024: Information technology — Security techniques — Testing methods for the mitigation of non-invasive attack classes against cryptographic modules}},
+    Year   = {2024}
+}
+
+@misc{ISOIEC-19790-2025,
+    author = {ISO},
+    title  = {{ISO/IEC 19790:2025: Information security, cybersecurity and privacy protection — Security requirements for cryptographic modules}},
+    Year   = {2025}
+}
+
+@misc{ISOIEC-24759-2025,
+    author = {ISO},
+    title  = {{ISO/IEC 24759:2025: Information security, cybersecurity and privacy protection — Test requirements for cryptographic modules}},
+    Year   = {2025}
+}
+
+@misc{GMT-0003-1-2012,
+    author = {OSCCA},
+    title = {{Office of State Commercial Cryptography Administration,
+    GM/T 0003.1-2012: Public Key Cryptographic Algorithm SM2 Based on Elliptic Curves Part 1: General}},
+    Year = {2012}
+}
+
+@misc{GMT-0003-2-2012,
+    author = {OSCCA},
+    title = {{Office of State Commercial Cryptography Administration,
+    GM/T 0003.2-2012: Public Key Cryptographic Algorithm SM2 Based on Elliptic Curves Part 2: Digital Signature Algorithm}},
+    Year = {2012}
+}
+
+@misc{GMT-0003-3-2012,
+    author = {OSCCA},
+    title = {{Office of State Commercial Cryptography Administration,
+    GM/T 0003.3-2012: Public Key Cryptographic Algorithm SM2 Based on Elliptic Curves Part 3: Key Exchange Protocol}},
+    Year = {2012}
+}
+
+@misc{GMT-0003-4-2012,
+    author = {OSCCA},
+    title = {{Office of State Commercial Cryptography Administration,
+    GM/T 0003.4-2012: Public Key Cryptographic Algorithm SM2 Based on Elliptic Curves Part 4: Public Key Encryption}},
+    Year = {2012}
+}
+@misc{EUAC-crypto-guidelines,
+    author = {{European Union Agency for Cybersecurity}},
+    title = {{EUCC Guidelines on Cryptography, Supplementary Information}},
+    Year = {2024},
+    Month = {July},
+    Day = {17},
+    url = {https://certification.enisa.europa.eu/publications/eucc-guidelines-cryptography_en},
+}
+
+@misc{nist-SP-800-140F,
+    Author = {Kim Schaffer},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = mar,
+    Title = {{CMVP Approved Non-Invasive Attack Mitigation Test Metrics: CMVP Validation Authority Updates to ISO/IEC 24759}},
+    url = {https://csrc.nist.gov/pubs/sp/800/140/f/final},
+    Year = {2020}}
+
+@misc{nist-SP-800-38B,
+    Author = {Morris Dworkin},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = may,
+    Title = {{Recommendation for Block Cipher Modes of Operation: the CMAC Mode for Authentication}},
+    url = {https://csrc.nist.gov/pubs/sp/800/38/b/upd1/final},
+    Year = {2005}}
+
+@misc{nist-SP-800-38D,
+    Author = {Morris Dworkin},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = nov,
+    Title = {{Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC}},
+    url = {https://csrc.nist.gov/pubs/sp/800/38/d/final},
+    Year = {2007}}
+
+@misc{nist-SP-800-57-p1-r5,
+    Author = {Elaine Barker},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = may,
+    Title = {{NIST SP 800-57 Part 1 Rev. 5 – Recommendation for Key Management: Part 1 – General}},
+    url = {https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final},
+    Year = {2020}}
+
+@misc{nist-SP-800-90-r1,
+    Author = {Elaine Barker and John Kelsey},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = jun,
+    Title = {{NIST SP 800-90A Rev. 1 – Recommendation for Random Number Generation Using Deterministic Random Bit Generators}},
+    url = {https://csrc.nist.gov/pubs/sp/800/90/a/r1/final},
+    Year = {2015}}
+
+@misc{nist-SP-800-108-r1,
+    Author = {Lily Chen},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = aug,
+    Title = {{NIST SP 800-108 Rev. 1, Update 1 – Recommendation for Key Derivation Using Pseudorandom Functions}},
+    url = {https://csrc.nist.gov/pubs/sp/800/108/r1/upd1/final},
+    Year = {2022}}
+
+@inproceedings{DBLP-conf-indocrypt-McGrewV04,
+  author    = {David A. McGrew and John Viega},
+  editor    = {Anne Canteaut and Kapalee Viswanathan},
+  title     = {The Security and Performance of the Galois/Counter Mode {(GCM)} of Operation},
+  booktitle = {Progress in Cryptology --- {INDOCRYPT} 2004, 5th International Conference
+               on Cryptology in India, Chennai, India, December 20-22, 2004, Proceedings},
+  series    = {LNCS},
+  volume    = {3348},
+  pages     = {343--355},
+  publisher = {Springer},
+  year      = {2004},
+  doi       = {10.1007/978-3-540-30556-9_27},
+  timestamp = {Tue, 14 May 2019 10:00:51 +0200},
+  biburl    = {https://dblp.org/rec/conf/indocrypt/McGrewV04.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{DBLP-journals-ieeesp-Martin10,
+  author    = {Luther Martin},
+  title     = {{XTS:} {A} Mode of {AES} for Encrypting Hard Disks},
+  journal   = {{IEEE} Security and Privacy},
+  volume    = {8},
+  number    = {3},
+  pages     = {68--69},
+  year      = {2010},
+  doi       = {10.1109/MSP.2010.111},
+  timestamp = {Mon, 07 Nov 2011 16:59:08 +0100},
+  biburl    = {http://dblp.uni-trier.de/rec/bib/journals/ieeesp/Martin10},
+  bibsource = {dblp computer science bibliography, http://dblp.org}
+}
+
+@misc{nist-SP-800-38E,
+    Author = {Morris Dworkin},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month = jan,
+    Title = {{Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices}},
+    url = {https://csrc.nist.gov/pubs/sp/800/38/e/final},
+    Year = {2010}}
+
+@article{DBLP-journals-joc-KrovetzR21,
+    author       = {Ted Krovetz and Phillip Rogaway},
+    title        = {The Design and Evolution of {OCB}},
+    journal      = {J. Cryptol.},
+    volume       = {34},
+    number       = {4},
+    pages        = {36},
+    year         = {2021},
+    url          = {https://doi.org/10.1007/s00145-021-09399-8},
+    doi          = {10.1007/S00145-021-09399-8},
+    timestamp    = {Wed, 01 Sep 2021 14:02:24 +0200},
+    biburl       = {https://dblp.org/rec/journals/joc/KrovetzR21.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@misc{cryptoeprint-2023-326,
+     author = {Jean Liénardy and Frédéric Lafitte},
+     title = {A weakness in {OCB3} used with short nonces allowing for a break of authenticity and confidentiality},
+     howpublished = {Cryptology {ePrint} Archive, Paper 2023/326},
+     year = {2023},
+     url = {https://eprint.iacr.org/2023/326}
+}
+
+@misc{cryptoeprint-2021-1441,
+     author = {Paul Crowley and Nathan Huckleberry and Eric Biggers},
+     title = {Length-preserving encryption with {HCTR2}},
+     howpublished = {Cryptology {ePrint} Archive, Paper 2021/1441},
+     year = {2021},
+     url = {https://eprint.iacr.org/2021/1441}
+}
+
+@article{nist-fips-140-3,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = mar,
+    Title = {{FIPS PUB 140-3 --- Security Requirements for Cryptographic Modules}},
+    url = {https://csrc.nist.gov/pubs/fips/140-3/final},
+    year = {2019}}
+
+@article{nist-fips-186-5,
+    Author = {NIST},
+    Title = {{FIPS PUB 186-5 --- Digital Signature Standard (DSS)}},
+    Address = {Gaithersburg, MD, United States},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    url = {https://csrc.nist.gov/pubs/fips/186-5/final},
+    Year = {2023},
+    Month = feb,
+}
+
+@article{nist-fips-197,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = may,
+    Title = {{FIPS PUB 197 --- Advanced Encryption Standard (AES)}},
+    url = {https://csrc.nist.gov/pubs/fips/197/final},
+    year = {2023}}
+
+@article{nist-fips-198-1,
+    Author = {NIST},
+    Title = {{FIPS PUB 198-1 --- The Keyed-Hash Message Authentication Code (HMAC)}},
+    Address = {Gaithersburg, MD, United States},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    url = {https://csrc.nist.gov/publications/detail/fips/198/1/final},
+    Year = {2008},
+    Month = jul,
+}
+
+@article{nist-fips-180-4,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = aug,
+    Title = {{FIPS PUB 180-4 --- Secure Hash Standard (SHS)}},
+    url = {https://csrc.nist.gov/pubs/fips/180-4/upd1/final},
+    year = {2015}}
+
+@article{nist-fips-202,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = aug,
+    Title = {{FIPS PUB 202 --- SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions}},
+    url = {https://csrc.nist.gov/pubs/fips/202/final},
+    year = {2015}}
+
+@article{nist-fips-203,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = aug,
+    Title = {{FIPS PUB 203 --- Module-Lattice-Based Key-Encapsulation Mechanism Standard}},
+    url = {https://csrc.nist.gov/pubs/fips/203/final},
+    day = {13},
+    month = aug,
+    year = {2024}}
+
+@article{nist-fips-204,
+    Address = {Gaithersburg, MD, United States},
+    Author = {NIST},
+    journal = {Federal information processing standards (FIPS), {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month = aug,
+    Title = {{FIPS PUB 204 --- Module-Lattice-Based Digital Signature Standard}},
+    url = {https://csrc.nist.gov/pubs/fips/204/final},
+    day = {13},
+    month = aug,
+    year = {2024}}
+
+@article{DBLP-journals-joc-DobraunigEMS21,
+    author       = {Christoph Dobraunig and Maria Eichlseder and Florian Mendel and Martin Schläffer},
+    title        = {Ascon v1.2: Lightweight Authenticated Encryption and Hashing},
+    journal      = {Journal of Cryptology},
+    volume       = {34},
+    number       = {3},
+    pages        = {33},
+    year         = {2021},
+    url       = {https://doi.org/10.1007/s00145-021-09398-9},
+    doi          = {10.1007/s00145-021-09398-9},
+    timestamp    = {Sat, 30 Sep 2023 10:19:46 +0200},
+    biburl       = {https://dblp.org/rec/journals/joc/DobraunigEMS21.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@misc{nist-SP-800-232,
+    Author  = {Meltem Sönmez Turan and Kerry McKay and Jinkeon Kang and John Kelsey and Donghoon Chang},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month   = aug,
+    Title   = {{Ascon-Based Lightweight Cryptography Standards for Constrained Devices: Authenticated Encryption, Hash, and Extendable Output Functions}},
+    url     = {https://csrc.nist.gov/pubs/sp/800/232/final},
+    Year   = {2025}}
+
+@misc{nist-SP-800-185,
+    Author  = {John Kelsey and Shu-jen Chang and Ray Perlner},
+    journal = {NIST Special Publication, {\normalfont National Institute of Standards and Technology, Gaithersburg, MD}},
+    Month   = dec,
+    Title   = {{SHA-3 Derived Functions: cSHAKE, KMAC, TupleHash and ParallelHash}},
+    url     = {https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf},
+    Year    = {2016}}
+
+@misc{nist-SP-800-38A-1,
+    Author  = {Morris Dworkin},
+    howpublished = {NIST Special Publication, National Institute of Standards and Technology, Gaithersburg, MD},
+    Month   = dec,
+    Title   = {{Recommendation for Block Cipher Modes of Operation: Methods and Techniques}},
+    url     = {https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-38a.pdf},
+    Year    = {2001}}
+
+@misc{NIST-SP-800-186,
+    author = {Lily Chen and Dustin Moody and Karen Randall and Andrew Regenscheid and Angela Robinson},
+    title  = {NIST Special publication 800-186, Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters},
+    url    = {https://csrc.nist.gov/pubs/sp/800/186/final},
+    month  = feb,
+    year   = {2023}}
+
+@misc{NIST-SP-800-56Ar3,
+    author = {Elaine Barker and Lily Chen and Allen Roginsky and Apostol Vassilev and Richard Davis},
+    title  = {NIST Special Publication 800-56A, Revision 3: Recommendation for Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography},
+    url    = {https://csrc.nist.gov/pubs/sp/800/56/a/r3/final},
+    month  = apr,
+    year   = {2018}}
+
+@misc{NIST-SP-800-56Cr2,
+    author = {Elaine Barker and Lily Chen and Richard Davis},
+    title  = {NIST Special Publication 800-56C, Revision 2: Recommendation for Key-Derivation--Methods in Key-Establishment Schemes},
+    url    = {https://csrc.nist.gov/pubs/sp/800/56/c/r2/final},
+    month  = aug,
+    year   = {2020}}
+
+@misc{RISC-V-SD,
+    Author = {{RISC-V~SmMTT~Task~Group}},
+    Title  = {{RISC-V Supervisor domains (Privileged ISA extension) proposed specification}},
+    url    = {https://github.com/riscv/riscv-smmtt},
+    Year   = {2025}}
+
+@misc{RISC-V-Worlds,
+    Author = {{RISC-V}},
+    Title  = {{RISC-V Worlds}},
+    url    = {https://github.com/riscv/riscv-worlds},
+    Year = {2025}}
+
+@inproceedings{DBLP-conf-eurocrypt-BertoniDPA13,
+    author       = {Guido Bertoni and Joan Daemen and Michaël Peeters and Gilles Van Assche},
+    editor       = {Thomas Johansson and Phong Q. Nguyen},
+    title        = {Keccak},
+    booktitle    = {Advances in Cryptology - {EUROCRYPT} 2013, 32nd Annual International Conference on the Theory and Applications of Cryptographic Techniques, Athens, Greece, May 26-30, 2013. Proceedings},
+    series       = {Lecture Notes in Computer Science},
+    volume       = {7881},
+    pages        = {313--314},
+    publisher    = {Springer},
+    year         = {2013},
+    url          = {https://doi.org/10.1007/978-3-642-38348-9\_19},
+    doi          = {10.1007/978-3-642-38348-9\_19},
+    timestamp    = {Tue, 29 Dec 2020 18:30:41 +0100},
+    biburl       = {https://dblp.org/rec/conf/eurocrypt/BertoniDPA13.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{DBLP-conf-asiacrypt-Rogaway04,
+    author    = {Phillip Rogaway},
+    title     = {{Efficient Instantiations of Tweakable Blockciphers and Refinements
+               to Modes {OCB} and {PMAC}}},
+    booktitle = {Advances in Cryptology --- {ASIACRYPT} 2004, 10th International Conference
+                  on the Theory and Application of Cryptology and Information Security,
+                  Jeju Island, Korea, December 5-9, 2004, Proceedings},
+    pages     = {16--31},
+    year      = {2004},
+    doi       = {10.1007/978-3-540-30539-2\_2},
+    timestamp = {Mon, 08 Aug 2011 15:21:46 +0200},
+    biburl    = {http://dblp.uni-trier.de/rec/bib/conf/asiacrypt/Rogaway04},
+    bibsource = {dblp computer science bibliography, http://dblp.org}
+}
+
+@inproceedings{DBLP-conf-crypto-LiskovRW02,
+    Author = {Moses Liskov and Ronald L. Rivest and David Wagner},
+    Bibsource = {DBLP, http://dblp.uni-trier.de},
+    Booktitle = {Advances in Cryptology --- {CRYPTO} 2002, 22nd Annual International
+                  Cryptology Conference, Santa Barbara, California, {USA}, August 18-22,
+                  2002, Proceedings},
+    crossref = {DBLP-conf/crypto/2002},
+    Pages = {31-46},
+    Title = {Tweakable Block Ciphers},
+    doi = {10.1007/3-540-45708-9_3},
+    Year = {2002}
+}
+
+@article{DBLP-journals-tosc-AvanziBDEGNR23,
+    author       = {Roberto Avanzi and Subhadeep Banik and Orr Dunkelman and Maria Eichlseder and Shibam Ghosh and Marcel Nageler and Francesco Regazzoni},
+    title        = {The {QARMAv2} Family of Tweakable Block Ciphers},
+    journal      = {IACR Transactions on Symmetric Cryptology},
+    year         = {2023},
+    month        = sep,
+    pages        = {25--73},
+    volume       = {3},
+    doi={10.46586/tosc.v2023.i3.25-73}
+}
+
+@article{DBLP-journals-tosc-Avanzi17,
+    author       = {Roberto Avanzi},
+    title        = {The {QARMA} Block Cipher Family. Almost {MDS} Matrices Over Rings
+                  With Zero Divisors, Nearly Symmetric Even-Mansour Constructions With
+                  Non-Involutory Central Rounds, and Search Heuristics for Low-Latency
+                  S-Boxes},
+    journal      = {{IACR} Transactions on Symmetric Cryptology},
+    volume       = {2017},
+    number       = {1},
+    issn     = {2519-173X},
+    pages        = {4--44},
+    year         = {2017},
+    doi          = {10.13154/TOSC.V2017.I1.4-44},
+    timestamp    = {Tue, 04 Feb 2020 18:16:49 +0100},
+    biburl       = {https://dblp.org/rec/journals/tosc/Avanzi17.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{DBLP-conf-crypto-BeierleJKL0PSSS16,
+    author    = {Christof Beierle and Jérémy Jean and Stefan Kölbl and Gregor Leander and Amir Moradi and Thomas Peyrin and Yu Sasaki and Pascal Sasdrich and Siang Meng Sim},
+    title     = {The {SKINNY} Family of Block Ciphers and Its Low-Latency Variant {MANTIS}},
+    booktitle = {Advances in Cryptology --- {CRYPTO} 2016,  36th Annual International
+                  Cryptology Conference, Santa Barbara, CA, {USA}, August 14-18, 2016,
+                  Proceedings, Part {II}},
+    pages     = {123--153},
+    year      = {2016},
+    crossref  = {DBLP-conf/crypto/2016-2},
+    doi       = {10.1007/978-3-662-53008-5_5},
+    timestamp = {Wed, 27 Jul 2016 12:46:29 +0200},
+    biburl    = {http://dblp.uni-trier.de/rec/bib/conf/crypto/BeierleJKL0PSSS16},
+    bibsource = {dblp computer science bibliography, http://dblp.org}
+}
+
+@misc{Deoxys-141,
+    Author = {Jérémy Jean and Ivica Nikolic and Thomas Peyrin and Yannick Seurin},
+    url = {https://competitions.cr.yp.to/round3/deoxysv141.pdf},
+    Title = {Deoxys v1.4.1},
+    Day = 12,
+    month = oct,
+    Year = {2016}}
+
+@misc{Rijndael-revised,
+    author = {Joan Daemen and Vincent Rijmen},
+    title ={{AES Proposal: Rijndael (revised)}},
+    url = {https://csrc.nist.gov/csrc/media/projects/cryptographic-standards-and-guidelines/documents/aes-development/rijndael-ammended.pdf},
+    Day = 9,
+    Month = mar,
+    Year = {1999}}
+
+@misc{caliptra,
+    author = {{CHIPS Alliance}},
+    title = {Caliptra},
+    url = {https://chipsalliance.github.io/caliptra-web/},
+    year = 2026
+}
+
+@inproceedings{DBLP-conf-aes-Minier04,
+    author       = {Marine Minier},
+    editor       = {Hans Dobbertin and Vincent Rijmen and Aleksandra Sowa},
+    title        = {A Three Rounds Property of the {AES}},
+    booktitle    = {Advanced Encryption Standard - AES, 4th International Conference,
+                    {AES} 2004, Bonn, Germany, May 10-12, 2004, Revised Selected and Invited
+                    Papers},
+    series       = {Lecture Notes in Computer Science},
+    volume       = {3373},
+    pages        = {16--26},
+    publisher    = {Springer},
+    year         = {2004},
+    url          = {https://doi.org/10.1007/11506447\_3},
+    doi          = {10.1007/11506447\_3},
+    timestamp    = {Tue, 14 May 2019 10:00:38 +0200},
+    biburl       = {https://dblp.org/rec/conf/aes/Minier04.bib},
+    bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{DBLP-journals-cacm-HaldermanSHCPCFAF09,
+  author    = {J. Alex Halderman and
+               Seth D. Schoen and
+               Nadia Heninger and
+               William Clarkson and
+               William Paul and
+               Joseph A. Calandrino and
+               Ariel J. Feldman and
+               Jacob Appelbaum and
+               Edward W. Felten},
+  title     = {Lest we remember: cold-boot attacks on encryption keys},
+  journal   = {Commun. {ACM}},
+  volume    = {52},
+  number    = {5},
+  pages     = {91--98},
+  year      = {2009},
+  doi       = {10.1145/1506409.1506429},
+  timestamp = {Wed, 14 Nov 2018 10:22:32 +0100},
+  biburl    = {https://dblp.org/rec/journals/cacm/HaldermanSHCPCFAF09.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{DBLP-conf-hpca-YitbarekADA17,
+  author    = {Salessawi Ferede Yitbarek and
+               Misiker Tadesse Aga and
+               Reetuparna Das and
+               Todd M. Austin},
+  title     = {Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers
+               in Modern Processors},
+  booktitle = {2017 {IEEE} International Symposium on High Performance Computer Architecture,
+                  {HPCA} 2017, Austin, TX, {USA}, February 4-8, 2017},
+  pages     = {313--324},
+  publisher = {{IEEE} Computer Society},
+  year      = {2017},
+  doi       = {10.1109/HPCA.2017.10},
+  timestamp = {Wed, 16 Oct 2019 14:14:50 +0200},
+  biburl    = {https://dblp.org/rec/conf/hpca/YitbarekADA17.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{DBLP-conf-raid-VeendCB12,
+  author       = {Victor van der Veen and
+                  Nitish dutt{-}Sharma and
+                  Lorenzo Cavallaro and
+                  Herbert Bos},
+  editor       = {Davide Balzarotti and
+                  Salvatore J. Stolfo and
+                  Marco Cova},
+  title        = {Memory Errors: The Past, the Present, and the Future},
+  booktitle    = {Research in Attacks, Intrusions, and Defenses - 15th International
+                  Symposium, {RAID} 2012, Amsterdam, The Netherlands, September 12-14,
+                  2012. Proceedings},
+  series       = {Lecture Notes in Computer Science},
+  pages        = {86--106},
+  publisher    = {Springer},
+  year         = {2012},
+  url          = {https://doi.org/10.1007/978-3-642-33338-5\_5},
+  doi          = {10.1007/978-3-642-33338-5\_5},
+  timestamp    = {Thu, 14 Oct 2021 10:16:20 +0200},
+  biburl       = {https://dblp.org/rec/conf/raid/VeendCB12.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{DBLP-journals-csur-LouZJZ21,
+  author       = {Xiaoxuan Lou and
+                  Tianwei Zhang and
+                  Jun Jiang and
+                  Yinqian Zhang},
+  title        = {A Survey of Microarchitectural Side-channel Vulnerabilities, Attacks,
+                  and Defenses in Cryptography},
+  journal      = {{ACM} Comput. Surv.},
+  volume       = {54},
+  number       = {6},
+  pages        = {122:1--122:37},
+  year         = {2022},
+  url          = {https://doi.org/10.1145/3456629},
+  doi          = {10.1145/3456629},
+  timestamp    = {Sun, 19 Jan 2025 13:57:01 +0100},
+  biburl       = {https://dblp.org/rec/journals/csur/LouZJZ21.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@misc{HSM-Overview,
+    Title  = {An Overview of Hardware Security Modules},
+    Author = {Jim Attridge},
+    Year   = {2021},
+    Month  = {Jan},
+    publisher  = { The Escal Institute of Advanced Technologies, Inc. d/b/a SANS Institute},
+    Url    = {https://www.sans.org/white-papers/757},
+}
+
+@article{alves2004trustzone,
+  title={Trustzone: Integrated hardware and software security -- ARM white paper},
+  author={Tiago Alves and Don Felton},
+  journal={Information Quarterly},
+  volume={3},
+  pages={18--24},
+  year={2004}
+}
+
+@misc{intel-sgx,
+  url = {https://software.intel.com/en-us/isa-extensions/intel-sgx},
+  title = {{Intel® Software Guard Extensions}},
+  author = {Intel},
+  year = {2015}
+}
+
+@article{DBLP-journals-iacr-Gueron16,
+  author    = {Shay Gueron},
+  title     = {{A Memory Encryption Engine Suitable for General Purpose Processors}},
+  journal   = {{IACR} {C}ryptology e{P}rint {A}rchive},
+  year      = {2016},
+  url       = {http://eprint.iacr.org/2016/204},
+  timestamp = {Mon, 11 May 2020 15:57:07 +0200},
+  biburl    = {https://dblp.org/rec/journals/iacr/Gueron16.bib},
+  bibsource = {dblp computer science bibliography, https://dblp.org}
+}
+
+@inproceedings{schlapfer2019security,
+  title={Security on IoT devices with secure elements},
+  author={Schl{\"a}pfer, Tobias and R{\"u}st, Andreas},
+  booktitle={Proceedings of the Embedded World Conference},
+  pages={1--8},
+  year={2019}
+}
+
+@misc{intel-keylocker,
+  url = {https://www.intel.com/content/www/us/en/content-details/671438/intel-key-locker-specification.html},
+  title = {{Intel® Key Locker Specification}},
+  author = {Intel},
+  year = {2020}
+}
+
+@misc{IBM-z-arch,
+  url = {https://www.ibm.com/docs/en/module_1678991624569/pdf/SA22-7832-14.pdf},
+  title = {{z/Architecture Principles of Operation, 15th Edition}},
+  author = {IBM},
+  year = {2025}
+}
+
+@misc{intel-AES-NI,
+  url = {https://www.intel.com/content/www/us/en/developer/articles/tool/intel-advanced-encryption-standard-aes-instructions-set.html},
+  title = {{Intel® Advanced Encryption Standard (Intel® AES) Instructions Set - Rev 3.01}},
+  author = {Shai Gueron},
+  year = {2012},
+  month = feb,
+  day = 8
+}
+
+@misc{VIA-padlock,
+  url = {https://web.archive.org/web/20100526054140/http://linux.via.com.tw/support/beginDownload.action?eleid=181&fid=261},
+  title = {{VIA PadLock Programming Guide}},
+  author = {VIA},
+  year = {2005},
+  month = aug,
+  day = 4
+}
+
+
+@article{DBLP-journals-tit-BouillaguetDDFKR12,
+  author       = {Charles Bouillaguet and
+                  Patrick Derbez and
+                  Orr Dunkelman and
+                  Pierre{-}Alain Fouque and
+                  Nathan Keller and
+                  Vincent Rijmen},
+  title        = {Low-Data Complexity Attacks on {AES}},
+  journal      = {{IEEE} Trans. Inf. Theory},
+  volume       = {58},
+  number       = {11},
+  pages        = {7002--7017},
+  year         = {2012},
+  url          = {https://doi.org/10.1109/TIT.2012.2207880},
+  doi          = {10.1109/TIT.2012.2207880},
+  timestamp    = {Tue, 14 Oct 2025 19:48:54 +0200},
+  biburl       = {https://dblp.org/rec/journals/tit/BouillaguetDDFKR12.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+
+@inproceedings{DBLP-conf-crypto-Bar-OnDKRS18,
+  author       = {Achiya Bar{-}On and
+                  Orr Dunkelman and
+                  Nathan Keller and
+                  Eyal Ronen and
+                  Adi Shamir},
+  editor       = {Hovav Shacham and
+                  Alexandra Boldyreva},
+  title        = {Improved Key Recovery Attacks on Reduced-Round {AES} with Practical
+                  Data and Memory Complexities},
+  booktitle    = {Advances in Cryptology - {CRYPTO} 2018 - 38th Annual International
+                  Cryptology Conference, Santa Barbara, CA, USA, August 19-23, 2018,
+                  Proceedings, Part {II}},
+  series       = {Lecture Notes in Computer Science},
+  pages        = {185--212},
+  publisher    = {Springer},
+  year         = {2018},
+  url          = {https://doi.org/10.1007/978-3-319-96881-0\_7},
+  doi          = {10.1007/978-3-319-96881-0\_7},
+  timestamp    = {Tue, 14 May 2019 10:00:48 +0200},
+  biburl       = {https://dblp.org/rec/conf/crypto/Bar-OnDKRS18.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+
+@article{IBM4758copr.955100,
+    author = {Joan G. Dyer and  Mark Lindemann and Ronald Perez and Reiner Sailer and Leendert van Doorn and Sean W. Smith and Steve Weingart},
+    title ={ {Building the IBM 4758 Secure Coprocessor}},
+    year = {2001},
+    publisher = {IEEE Computer Society Press},
+    address = {Washington, DC, USA},
+    volume = {34},
+    number = {10},
+    issn = {0018-9162},
+    url = {https://www.princeton.edu/~rblee/ELE572Papers/IBM4758copr.pdf},
+    doi = {10.1109/2.955100},
+    journal = {Computer},
+    month = oct,
+    pages = {57–66},
+    numpages = {10}
+}
+
+
+@article{SMITH1999831,
+    title = {Building a high-performance, programmable secure coprocessor},
+    journal = {Computer Networks},
+    volume = {31},
+    number = {8},
+    pages = {831-860},
+    year = {1999},
+    issn = {1389-1286},
+    doi = {https://doi.org/10.1016/S1389-1286(98)00019-X},
+    url = {https://www.sciencedirect.com/science/article/pii/S138912869800019X},
+    author = {Sean W. Smith and Steve Weingart},
+}
+
+@misc{SUNCA1000,
+    title = {On the Delivered Performance of the Sun Crypto Accelerator 1000 (Sun User Performance Group Conference, Honolulu)},
+    author = {Shih-Hao Hung and Pallab Bhattacharya},
+    month = apr,
+    year = 2002,
+    url = {https://www.csie.ntu.edu.tw/~hungsh/2002%20SUPerG.pdf},
+}
+
+@misc{riscvPlatformSecurityModel,
+  author = {RISC-V~International},
+  title  = {{RISC-V Platform Security Model Specification}},
+  url    = {https://github.com/riscv/riscv-security-model},
+  year   = 2026,
+  note   = {Accessed: 2026-09-23}
+}
+
+@misc{riscvExternalDebugSecurity,
+  author = {RISC-V~International},
+  title  = {{The RISC-V External Debug Security Specification}},
+  url    = {https://github.com/riscv-non-isa/riscv-external-debug-security/},
+  year   = 2026,
+  note   = {Draft, not ratified. Accessed: 2026-10-07}
+}
+
+@misc{IEEE-1619-2018,
+    author = {{IEEE}},
+    title = {{IEEE Standard for Cryptographic Protection of Data on Block-Oriented Storage Devices, IEEE Std 1619-2018}},
+    Year = {2019}
+}
+
+@misc{GBT-17964-2021,
+    author = {{State Administration for Market Regulation and Standardization Administration of China}},
+    title = {{GB/T 17964-2021: Information Security Technology -- Modes of Operation for a Block Cipher}},
+    note = {In Chinese. Published 2021-10-11, in force since 2022-05-01; replaces GB/T 17964-2008},
+    Year = {2021}
+}
+
+@misc{GBT-32905-2016,
+    author = {{State Administration for Market Regulation and Standardization Administration of China}},
+    title = {{GB/T 32905-2016: Information Security Techniques -- SM3 Cryptographic Hash Algorithm}},
+    Year = {2016}
+}
+
+@article{DBLP-journals-tches-ZhouWSY25,
+    author    = {Yuanyuan Zhou and Weijia Wang and Yiteng Sun and Yu Yu},
+    title     = {{Rejected Signatures' Challenges Pose New Challenges: Key Recovery of
+                 {CRYSTALS-Dilithium} via Side-Channel Attacks}},
+    journal   = {{IACR} Transactions on Cryptographic Hardware and Embedded Systems},
+    volume    = {2025},
+    number    = {4},
+    pages     = {817--847},
+    year      = {2025},
+    doi       = {10.46586/tches.v2025.i4.817-847}
+}
+
+@inproceedings{DBLP-conf-host-KarabulutAA21,
+    author    = {Emre Karabulut and Erdem Alkim and Aydin Aysu},
+    title     = {{Single-Trace Side-Channel Attacks on {$\omega$}-Small Polynomial Sampling:
+                 With Applications to {NTRU}, {NTRU} Prime, and {CRYSTALS-DILITHIUM}}},
+    booktitle = {2021 {IEEE} International Symposium on Hardware Oriented Security and Trust ({HOST})},
+    pages     = {35--45},
+    publisher = {{IEEE}},
+    year      = {2021},
+    doi       = {10.1109/HOST49136.2021.9702284}
+}
+
+@inproceedings{DBLP-conf-sacrypt-UlitzschMTS22,
+    author    = {Vincent Quentin Ulitzsch and Soundes Marzougui and Mehdi Tibouchi and Jean-Pierre Seifert},
+    title     = {{Profiling Side-Channel Attacks on Dilithium: A Small Bit-Fiddling Leak Breaks It All}},
+    booktitle = {Selected Areas in Cryptography -- {SAC} 2022},
+    editor    = {Benjamin Smith and Huapeng Wu},
+    series    = {Lecture Notes in Computer Science},
+    pages     = {3--32},
+    publisher = {Springer},
+    year      = {2024},
+    doi       = {10.1007/978-3-031-58411-4\_1}
+}
+
+@misc{NCSC-Grover-AES-2024,
+    author       = {{Sarah D.}},
+    title        = {{On the Practical Cost of Grover for {AES} Key Recovery}},
+    howpublished = {Fifth {PQC} Standardization Conference, {NIST}; {UK} National Cyber Security Centre},
+    month        = apr,
+    year         = {2024},
+    url          = {https://csrc.nist.gov/csrc/media/Presentations/2024/practical-cost-of-grover-for-aes-key-recovery/images-media/sarah-practical-cost-grover-pqc2024.pdf}
+}
+
+@article{JangBKSSC-CiC-2025,
+    author    = {Kyungbae Jang and Anubhab Baksi and Hyunji Kim and Gyeongju Song and Hwajeong Seo and Anupam Chattopadhyay},
+    title     = {{Quantum Analysis of {AES}}},
+    journal   = {{IACR} Communications in Cryptology},
+    volume    = {2},
+    number    = {1},
+    year      = {2025},
+    doi       = {10.62056/ay11zo-3y},
+    url       = {https://cic.iacr.org/p/2/1/25/pdf}
+}

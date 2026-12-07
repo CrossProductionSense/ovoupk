@@ -1,0 +1,18 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Build the KLE specification in the RISC-V docs container.
+#
+# SPDX-License-Identifier: CC-BY-SA-4.0
+
+DOCS      := Zkl.adoc
+PDF_THEME := docs-resources/themes/riscv-pdf.yml
+REQUIRES  := --require=asciidoctor-bibtex \
+             --require=asciidoctor-diagram \
+             --require=asciidoctor-lists \
+             --require=asciidoctor-sail \
+             --require=./scripts/cross-page-xrefs.rb
+
+DOCKER_IMG := ghcr.io/riscv/riscv-docs-base-container-image:latest
+#DOCKER_IMG := ghcr.io/riscv/riscv-docs-base-container-image@sha256:c90f312cef31366106486940fbcafe63baee437df79171d321e8135672d819ae
+#DOCKER_IMG := ghcr.io/riscv/riscv-docs-base-container-image:21a2c824d312dcfe4119b368266ff8ca79b29b61
+
+include Makefile.common
